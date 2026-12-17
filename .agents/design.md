@@ -384,8 +384,8 @@ prints the result, `--summary`, or `--report`.
   and deletion. The steps are in `CLAUDE.md` § Releasing (decided
   2026-11-19: publishing stays a deliberate, approved act, like a CRAN
   submission).
-- Documentation site built with great-docs (Quarto) from `great-docs.yml`,
-  `user_guide/` and the NumPy docstrings, deployed to GitHub Pages by
+- Documentation site built with great-docs (Quarto) from `docs/great-docs.yml`,
+  `docs/user_guide/` and the NumPy docstrings, deployed to GitHub Pages by
   `.github/workflows/docs.yml` on pushes to `main`; great-docs and Quarto
   pinned to versions. The CLI page is hand-written, since great-docs
   documents only Click CLIs (decided 2026-11-19, Stage 10: PyPI should link
