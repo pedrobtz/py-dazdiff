@@ -340,9 +340,9 @@ No pull request closes this issue; it closes when both reviews are done.
 **Goal.** 0.1.0 links a documentation site from PyPI.
 
 **Work.**
-- `great-docs.yml`: the home page from the README, the API reference
+- `docs/great-docs.yml`: the home page from the README, the API reference
   grouped by task (compare, report, testing, helpers).
-- `user_guide/`: Get started (one comparison, end to end) and Command line.
+- `docs/user_guide/`: Get started (one comparison, end to end) and Command line.
 - `.github/workflows/docs.yml`: build on pull requests, deploy to GitHub
   Pages on pushes to `main`.
 - `Documentation` in `project.urls`; the README links the site.
