@@ -37,6 +37,51 @@ def test_cli_missing_file_exit_two(tmp_path, capsys):
     assert "error" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("bad", ["x.csv", "y.csv"])
+@pytest.mark.parametrize(
+    ("header", "name"),
+    [
+        ("id,v,v", "v"),
+        ('id,"v",v', "v"),  # quoting is not part of the name
+        ('id,"a,b","a,b"', "a,b"),
+        ("id,NA,NA", "NA"),  # a name, not a missing value
+        ("id,1,1", "1"),
+        ("\n\nid,v,v", "v"),  # pandas skips blank lines before the header
+        ("\ufeffid,v,id", "id"),  # a byte-order mark is not part of the name
+    ],
+)
+def test_cli_refuses_duplicate_column_names(tmp_path, capsys, bad, header, name):
+    for f in ("x.csv", "y.csv"):
+        text = f"{header}\n1,7,8\n" if f == bad else "id,v\n1,7\n"
+        (tmp_path / f).write_text(text, encoding="utf-8")
+    assert main([str(tmp_path / "x.csv"), str(tmp_path / "y.csv"), "--by", "id"]) == 2
+    out = capsys.readouterr()
+    assert out.out == ""
+    assert f"{bad}: duplicate column name {name!r}" in out.err
+
+
+def test_cli_duplicate_column_names_follow_sep(tmp_path, capsys):
+    p = tmp_path / "x.csv"
+    p.write_text("id;v;v\n1;7;8\n")
+    assert main([str(p), str(p), "--sep", ";"]) == 2
+    assert "duplicate column name 'v'" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        "id,v,v.1",  # the name pandas would invent, really in the file
+        "id,NA,NULL",
+        "id,1,01",
+        "id,,",  # columns without a name, as trailing separators leave
+    ],
+)
+def test_cli_accepts_distinct_or_missing_column_names(tmp_path, header):
+    p = tmp_path / "x.csv"
+    p.write_text(f"{header}\n1,7,8\n")
+    assert main([str(p), str(p), "--by", "id", "-q"]) == 0
+
+
 def test_cli_writes_output(csvs, tmp_path):
     out = tmp_path / "out.csv"
     main([*csvs, "-b", "id,region", "-o", str(out), "-q"])

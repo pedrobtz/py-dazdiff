@@ -57,7 +57,24 @@ _LEADING_ZERO = re.compile(r"\s*[+-]?0[0-9]")
 
 def _read(path: str, sep: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     """The file as pandas types it, and as text."""
+    _refuse_duplicate_names(path, sep)
     return pd.read_csv(path, sep=sep), pd.read_csv(path, sep=sep, dtype=str)
+
+
+def _refuse_duplicate_names(path: str, sep: str) -> None:
+    """pandas renames a repeated column (``v``, ``v.1``), so the comparison would
+    name columns the file does not have: refuse the file instead (#56).
+
+    The header is read as a row of text, by pandas so that quoting, blank lines
+    and a byte-order mark mean what they mean in the full read. Columns without a
+    name, as trailing separators leave, do not clash.
+    """
+    header = pd.read_csv(path, sep=sep, header=None, nrows=1, dtype=str, keep_default_na=False)
+    seen: set[str] = set()
+    for name in header.iloc[0]:
+        if name and name in seen:
+            raise ValueError(f"{path}: duplicate column name {name!r}")
+        seen.add(name)
 
 
 def _keep_codes(x, x_text, y, y_text) -> None:

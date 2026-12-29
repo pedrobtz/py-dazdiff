@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The command line refuses a CSV file that repeats a column name (exit 2).
+  It used to compare the first of them and call the second `v.1`, a name
+  the file does not have (#56).
+
 ## 0.1.0 (2026-11-19)
 
 First release.
