@@ -38,6 +38,8 @@ CSV files carry no types, so a column read as integer in one file and as
 decimals in the other is compared as float; a column that is float only
 because of an empty value stays an integer.
 
+A file that repeats a column name, such as `id,v,v`, is an error (exit 2).
+
 ## All options
 
 ```

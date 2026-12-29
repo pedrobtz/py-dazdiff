@@ -336,6 +336,9 @@ prints the result, `--summary`, or `--report`.
 - Every `diff_table()` argument has a flag; list values are comma-separated.
 - Exit status: 0 when every row is `same`, 1 when they differ, 2 on any
   error, with a one-line message and no traceback (#29).
+- A column name repeated in either file's header is an error: pandas would
+  rename it to `v.1`, a column the file does not have. Columns without a name
+  do not clash (decided 2026-12-29, #56).
 - Warnings and notes go to stderr; `--quiet` silences everything.
 - CSV carries no types: a column read as integer in one file and as float
   holding a fraction in the other is read as float in both, so the cast does
