@@ -37,6 +37,26 @@ def test_cli_missing_file_exit_two(tmp_path, capsys):
     assert "error" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("side", [0, 1])
+@pytest.mark.parametrize(("sep", "name"), [(",", "v"), (";", "net;value")])
+def test_cli_refuses_duplicate_headers(tmp_path, capsys, side, sep, name):
+    paths = [tmp_path / "left.csv", tmp_path / "right.csv"]
+    paths[side].write_text(f'id{sep}"{name}"{sep}"{name}"\n1{sep}7{sep}8\n', encoding="utf-8")
+    paths[1 - side].write_text(f'id{sep}"{name}"\n1{sep}7\n', encoding="utf-8")
+
+    assert main([*map(str, paths), "--sep", sep, "--by", "id"]) == 2
+    out = capsys.readouterr()
+    assert out.out == ""
+    assert paths[side].name in out.err
+    assert f"duplicate column name {name!r}" in out.err
+
+
+def test_cli_accepts_distinct_headers_that_look_like_missing_values(tmp_path):
+    path = tmp_path / "values.csv"
+    path.write_text("id,NA,NULL\n1,7,8\n", encoding="utf-8")
+    assert main([str(path), str(path), "--by", "id", "--quiet"]) == 0
+
+
 def test_cli_writes_output(csvs, tmp_path):
     out = tmp_path / "out.csv"
     main([*csvs, "-b", "id,region", "-o", str(out), "-q"])

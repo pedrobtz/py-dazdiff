@@ -334,6 +334,9 @@ usable from pytest or unittest, with no pytest plugin.
 prints the result, `--summary`, or `--report`.
 
 - Every `diff_table()` argument has a flag; list values are comma-separated.
+- Exact duplicate names in either CSV header are an input error, before
+  column matching (§4.2). Otherwise pandas invents names such as `v.1`
+  that do not appear in the file (2026-12-29, #56).
 - Exit status: 0 when every row is `same`, 1 when they differ, 2 on any
   error, with a one-line message and no traceback (#29).
 - Warnings and notes go to stderr; `--quiet` silences everything.

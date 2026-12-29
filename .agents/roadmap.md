@@ -355,6 +355,9 @@ No pull request closes this issue; it closes when both reviews are done.
 
 ## After 0.1.0
 
+- CLI follow-up [#56](https://github.com/pedrobtz/py-dazdiff/issues/56)
+  (quick): reject repeated CSV header names before comparing columns.
+
 From the R package's roadmap, in its priority order:
 
 - Row accessors (`original_rows()`, `x_only()`, `y_only()`), taking the

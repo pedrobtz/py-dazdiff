@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The CLI rejects repeated CSV column names instead of comparing a column
+  that pandas silently renamed (#56).
+
 ## 0.1.0 (2026-11-19)
 
 First release.

@@ -34,6 +34,9 @@ same, and `--output FILE` writes the full comparison to a CSV file.
 
 ## CSV types
 
+Each input needs distinct column names. A header such as `id,v,v` is an
+input error (exit 2), even if only one of the files contains the duplicate.
+
 CSV files carry no types, so a column read as integer in one file and as
 decimals in the other is compared as float; a column that is float only
 because of an empty value stays an integer.

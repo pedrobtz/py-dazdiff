@@ -57,6 +57,11 @@ _LEADING_ZERO = re.compile(r"\s*[+-]?0[0-9]")
 
 def _read(path: str, sep: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     """The file as pandas types it, and as text."""
+    # Read the header as data before pandas renames repeated names (v, v.1).
+    header = pd.read_csv(path, sep=sep, header=None, nrows=1, dtype=str, na_filter=False).iloc[0]
+    duplicates = header[header.duplicated()]
+    if not duplicates.empty:
+        raise ValueError(f"{path}: duplicate column name {duplicates.iloc[0]!r}")
     return pd.read_csv(path, sep=sep), pd.read_csv(path, sep=sep, dtype=str)
 
 
