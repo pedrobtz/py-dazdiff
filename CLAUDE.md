@@ -28,6 +28,8 @@ uv run --python 3.13 --with great-docs==0.17.0 great-docs preview  # serve it lo
 
 ## CI
 
+Lint and pytest come from the shared `tests.yml` of
+[`py-actions`](https://github.com/pedrobtz/py-actions).
 `.github/workflows/ci.yml` has two profiles: `quick` on pull requests (lint,
 pytest on Ubuntu / 3.13) and `full` on pushes to `main`, manual runs, and
 pull requests labelled `full-ci`. The roadmap says which tier each stage
