@@ -4,6 +4,15 @@ A Python port of the R package dazdiff (`pedrobtz/dazdiff`, formerly daffiz): co
 tables value by value, as a library on pandas DataFrames and as a CLI on CSV
 files.
 
+## Shared conventions
+
+<!-- r-skills: shared-rules -->
+
+The shared rules come from the [r-skills](https://github.com/pedrobtz/r-skills)
+plugin's `rules/`, loaded at session start because of the marker above: the
+common part and the Python part. Never copy them here. Where this file and a
+shared rule disagree, this file wins. Cloud sessions run without them.
+
 ## Where things are decided
 
 - `.agents/design.md` is the single source of truth for what the package is
@@ -60,7 +69,9 @@ when told to or when running the roadmap loop the user approved.
 
 Merges to `main` publish nothing. Pushing a `v*` tag runs
 `.github/workflows/release.yml`, whose `pypi` job waits for the user to
-approve it in the `pypi` environment. Only then does it upload to PyPI.
+approve it in the `pypi` environment. Only then does it upload to PyPI, and
+make the GitHub release from the version's `CHANGELOG.md` section. Every run
+fails if that section is missing.
 
 When the user says "let's release" (optionally naming a version), do the
 steps below. That phrase approves merging the release pull request and
@@ -83,8 +94,7 @@ pushing the tag, nothing more.
 6. **Verify.** In a clean venv in the scratchpad,
    `pip install dazdiff==X.Y.Z` from PyPI; `dazdiff --version` prints
    X.Y.Z; the CLI on `examples/` exits 1.
-7. **GitHub release.** `gh release create vX.Y.Z --title "dazdiff X.Y.Z"`
-   with that version's `CHANGELOG.md` section as notes; check it with
+7. **GitHub release.** The run's `github-release` job makes it; check it with
    `gh release view vX.Y.Z`.
 8. **Next version.** Pull request `Start X.Y.(Z+1).dev0`: set that version and
    add an empty `## Unreleased` heading at the top of `CHANGELOG.md`; merge
